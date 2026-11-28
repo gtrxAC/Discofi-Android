@@ -10,7 +10,7 @@ import java.util.Enumeration;
 
 import javax.microedition.io.HttpConnection;
 import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLHandshakeException;
+import javax.net.ssl.SSLProtocolException;
 
 import tech.alicesworld.ModernConnector.ModernConnector;
 
@@ -36,7 +36,7 @@ public class StandardHTTP extends HTTP {
                 Log.d(TAG, method + " " + url + " -> HTTP " + responseCode + " (platform)");
                 return result;
             }
-            catch (SSLHandshakeException e) {
+            catch (SSLProtocolException e) {
                 // Fallback to Modernconnector for older Android versions
                 Log.w(TAG, method + " " + url + " failed on platform HTTP stack, " +
                     "falling back to ModernConnector", e);
