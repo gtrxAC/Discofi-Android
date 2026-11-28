@@ -32,6 +32,8 @@ public class WebSocketClient {
     private DataInputStream inputStream;
     private DataOutputStream outputStream;
 
+    private long maxPayloadLength = 8*1024*1024;
+
     public WebSocketClient(String serverUrl, int port) {
         this.serverUrl = serverUrl;
         this.port = port;
@@ -197,6 +199,40 @@ public class WebSocketClient {
         outputStream.flush();
     }
 
+    public void setMaxPayloadLength(int max) {
+        maxPayloadLength = max;
+    }
+
+    public long receivePayloadLength() throws IOException {
+        long length = inputStream.read() & 0x7F;
+
+        if (length == 126) {
+            length = (inputStream.read() << 8) | inputStream.read();
+        }
+        else if (length == 127) {
+            length = (inputStream.read() << 56) | (inputStream.read() << 48) |
+                (inputStream.read() << 40) | (inputStream.read() << 32) |
+                (inputStream.read() << 24) | (inputStream.read() << 16) |
+                (inputStream.read() << 8) | inputStream.read();
+        }
+
+        if (length < 0) {
+            throw new IOException("Invalid payload length");
+        }
+        if (length > maxPayloadLength) {
+            throw new IOException("Payload too long");
+        }
+
+        return length;
+    }
+
+    public byte[] receivePayloadLengthAndData() throws IOException {
+        long length = receivePayloadLength();
+        byte[] payload = new byte[(int) length];
+        inputStream.readFully(payload);
+        return payload;
+    }
+
     public byte[] receiveMessageBinary() throws IOException {
         int firstByte = inputStream.read();
         if (firstByte == -1) {
@@ -210,19 +246,7 @@ public class WebSocketClient {
             return new byte[0];
         }
 
-        int secondByte = inputStream.read();
-        int payloadLength = secondByte & 0x7F;
-
-        if (payloadLength == 126) {
-            payloadLength = (inputStream.read() << 8) | inputStream.read();
-        }
-        else if (payloadLength == 127) {
-            throw new IOException("Unsupported payload length");
-        }
-
-        byte[] payload = new byte[payloadLength];
-        inputStream.readFully(payload);
-
+        byte[] payload = receivePayloadLengthAndData();
         return payload;
     }
 
@@ -240,22 +264,7 @@ public class WebSocketClient {
 
         }
 
-        int secondByte = inputStream.read();
-        int payloadLength = secondByte & 0x7F;
-
-        if (payloadLength == 126) {
-            payloadLength = (inputStream.read() << 8) | inputStream.read();
-        }
-        else if (payloadLength == 127) {
-            payloadLength = (inputStream.read() << 56) | (inputStream.read() << 48) |
-                (inputStream.read() << 40) | (inputStream.read() << 32) |
-                (inputStream.read() << 24) | (inputStream.read() << 16) |
-                (inputStream.read() << 8) | inputStream.read();
-        }
-
-        byte[] payload = new byte[payloadLength];
-        inputStream.readFully(payload);
-
+        byte[] payload = receivePayloadLengthAndData();
         return new String(payload);
     }
 
