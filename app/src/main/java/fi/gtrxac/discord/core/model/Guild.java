@@ -1,10 +1,9 @@
-package fi.gtrxac.discord.model;
+package fi.gtrxac.discord.core.model;
 
 import java.util.Vector;
 
 import cc.nnproject.json.JSONArray;
 import cc.nnproject.json.JSONObject;
-import fi.gtrxac.discord.Settings;
 
 /**
  * Created by gtrx on 30.8.2026.
@@ -53,10 +52,8 @@ public class Guild {
         permissions = saveData.getLong(3, 0);
     }
 
-    public String getIconUrl(String cdnUrl) {
+    public String getIconUrl(String cdnUrl, int size) {
         if (iconHash == null || cdnUrl == null) return null;
-
-        int size = Settings.clientConfig.getGuildIconDownloadSize();
 
         return cdnUrl + "/icons/" + id + "/" + iconHash + ".png?size=" + size;
     }

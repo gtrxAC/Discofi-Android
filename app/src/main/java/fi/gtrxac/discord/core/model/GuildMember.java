@@ -1,8 +1,4 @@
-package fi.gtrxac.discord.model;
-
-import android.util.Log;
-
-import fi.gtrxac.discord.Settings;
+package fi.gtrxac.discord.core.model;
 
 import java.util.Vector;
 
@@ -10,8 +6,6 @@ import cc.nnproject.json.JSONObject;
 import cc.nnproject.json.JSONArray;
 
 public class GuildMember extends User {
-    private static final String TAG = "GuildMember";
-
     public String nickname;
     public int color;
     public Vector<Role> roles;
@@ -52,7 +46,7 @@ public class GuildMember extends User {
             }
         }
         catch (Exception e) {
-            Log.w(TAG, "Failed to parse roles for guild member " + id, e);
+            e.printStackTrace();
             roles = new Vector<Role>();
         }
 
@@ -69,13 +63,11 @@ public class GuildMember extends User {
         this.roles = new Vector<Role>();
     }
 
-    public String getAvatarUrl(String cdnUrl, long guildId) {
+    public String getAvatarUrl(String cdnUrl, long guildId, int size) {
         if (guildIconHash != null && cdnUrl != null) {
-            int size = Settings.clientConfig.getAvatarDownloadSize();
-
             return cdnUrl + "/guilds/" + guildId + "/users/" + id + "/avatars/" + guildIconHash +
                 ".png?size=" + size;
         }
-        return super.getAvatarUrl(cdnUrl);
+        return super.getAvatarUrl(cdnUrl, size);
     }
 }

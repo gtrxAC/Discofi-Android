@@ -37,11 +37,11 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Vector;
 
-import fi.gtrxac.discord.model.Attachment;
-import fi.gtrxac.discord.model.Embed;
-import fi.gtrxac.discord.model.Guild;
-import fi.gtrxac.discord.model.GuildMember;
-import fi.gtrxac.discord.model.Message;
+import fi.gtrxac.discord.core.model.Attachment;
+import fi.gtrxac.discord.core.model.Embed;
+import fi.gtrxac.discord.core.model.Guild;
+import fi.gtrxac.discord.core.model.GuildMember;
+import fi.gtrxac.discord.core.model.Message;
 
 /**
  * Renders message rows for the chat screen.
@@ -157,23 +157,32 @@ public class MessageListAdapter extends BaseAdapter {
         if (message.reply != null && Settings.showReplies) {
             GuildMember replyAuthor =
                 acc.guildMemberCache.get(guildId, message.reply.author, messages);
+
             holder.reply.setVisibility(View.VISIBLE);
+
             if (!Settings.compactMode) {
+                int avatarSize = Settings.clientConfig.getAvatarDownloadSize();
+                String avatarUrl = replyAuthor.getAvatarUrl(acc.getCdnUrl(), guildId, avatarSize);
+
                 holder.replyAvatar.setVisibility(View.VISIBLE);
-                loadAvatar(holder.replyAvatar, replyAuthor.getAvatarUrl(acc.getCdnUrl(), guildId));
+                loadAvatar(holder.replyAvatar, avatarUrl);
             }
             else {
                 holder.replyAvatar.setVisibility(View.GONE);
             }
+
             String replyAuthorName =
                 replyAuthor.nickname != null ? replyAuthor.nickname : replyAuthor.name;
+
             holder.replyAuthor.setText(replyAuthorName);
+
             if (Settings.useNameColors && replyAuthor.color != 0) {
                 holder.replyAuthor.setTextColor(replyAuthor.color);
             }
             else {
                 holder.replyAuthor.setTextColor(holder.replyAuthorTextColors);
             }
+
             if (message.reply.author.system) {
                 holder.replyBadge.setVisibility(View.VISIBLE);
                 holder.replyBadge.setText(R.string.badge_system);
@@ -185,6 +194,7 @@ public class MessageListAdapter extends BaseAdapter {
             else {
                 holder.replyBadge.setVisibility(View.GONE);
             }
+
             if (message.reply.content.length() > 0) {
                 holder.replyContent.setVisibility(View.VISIBLE);
                 if (Settings.useMarkdown) {
@@ -217,16 +227,21 @@ public class MessageListAdapter extends BaseAdapter {
             holder.msg.setVisibility(View.GONE);
             holder.compact.setVisibility(View.VISIBLE);
 
-            String authorName = author.nickname != null ? author.nickname : author.name;
+            String timestamp = message.getTimestamp(Settings.use12hTime);
+            String authorName = (author.nickname != null) ? author.nickname : author.name;
+
             SpannableStringBuilder sb =
-                new SpannableStringBuilder(message.timestamp + " " + authorName);
+                new SpannableStringBuilder(timestamp + " " + authorName);
+
             sb.setSpan(new TextAppearanceSpan(context, android.R.style.TextAppearance_Small), 0,
-                message.timestamp.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                timestamp.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+
             // TODO: badge on author
-            sb.setSpan(new StyleSpan(Typeface.BOLD), message.timestamp.length(), sb.length(),
+            sb.setSpan(new StyleSpan(Typeface.BOLD), timestamp.length(), sb.length(),
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+
             if (Settings.useNameColors && author.color != 0) {
-                sb.setSpan(new ForegroundColorSpan(author.color), message.timestamp.length(),
+                sb.setSpan(new ForegroundColorSpan(author.color), timestamp.length(),
                     sb.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
             }
             if (message.content.length() > 0) {
@@ -300,8 +315,14 @@ public class MessageListAdapter extends BaseAdapter {
                 else {
                     holder.badge.setVisibility(View.GONE);
                 }
-                holder.timestamp.setText(message.timestamp);
-                loadAvatar(holder.avatar, author.getAvatarUrl(acc.getCdnUrl(), guildId));
+
+                String timestamp = message.getTimestamp(Settings.use12hTime);
+                holder.timestamp.setText(timestamp);
+
+                int avatarSize = Settings.clientConfig.getAvatarDownloadSize();
+                String avatarUrl = author.getAvatarUrl(acc.getCdnUrl(), guildId, avatarSize);
+
+                loadAvatar(holder.avatar, avatarUrl);
             }
             else {
                 holder.metadata.setVisibility(View.GONE);

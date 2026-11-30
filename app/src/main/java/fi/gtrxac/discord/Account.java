@@ -12,12 +12,12 @@ import cc.nnproject.json.JSONException;
 import cc.nnproject.json.JSONObject;
 import fi.gtrxac.bluewap.http.HTTP;
 import fi.gtrxac.bluewap.http.StandardHTTP;
-import fi.gtrxac.discord.model.Channel;
-import fi.gtrxac.discord.model.DMChannel;
-import fi.gtrxac.discord.model.Guild;
-import fi.gtrxac.discord.model.GuildMember;
-import fi.gtrxac.discord.model.Message;
-import fi.gtrxac.discord.model.Role;
+import fi.gtrxac.discord.core.model.Channel;
+import fi.gtrxac.discord.core.model.DMChannel;
+import fi.gtrxac.discord.core.model.Guild;
+import fi.gtrxac.discord.core.model.GuildMember;
+import fi.gtrxac.discord.core.model.Message;
+import fi.gtrxac.discord.core.model.Role;
 import util.Base64;
 
 /**

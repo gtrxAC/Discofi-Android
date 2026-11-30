@@ -18,11 +18,11 @@ import cc.nnproject.json.JSONObject;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.FutureTarget;
 
-import fi.gtrxac.discord.model.Channel;
-import fi.gtrxac.discord.model.DMChannel;
-import fi.gtrxac.discord.model.Embed;
-import fi.gtrxac.discord.model.Guild;
-import fi.gtrxac.discord.model.Message;
+import fi.gtrxac.discord.core.model.Channel;
+import fi.gtrxac.discord.core.model.DMChannel;
+import fi.gtrxac.discord.core.model.Embed;
+import fi.gtrxac.discord.core.model.Guild;
+import fi.gtrxac.discord.core.model.Message;
 
 public class Notifications {
     private static final String TAG = "Notifications";
@@ -91,9 +91,14 @@ public class Notifications {
 
     private static void send(Account account, Message message, long guildId, boolean isDM,
         long channelId) {
-        String authorName = message.author != null ? message.author.name : "(unknown)";
-        String authorAvatar =
-            message.author != null ? message.author.getAvatarUrl(account.getCdnUrl()) : null;
+        String authorName = (message.author != null) ?
+            message.author.name : "(unknown)";
+
+        int avatarSize = Settings.clientConfig.getAvatarDownloadSize();
+
+        String authorAvatar = (message.author != null) ?
+            message.author.getAvatarUrl(account.getCdnUrl(), avatarSize) : null;
+
         String content = getMessageText(context, message);
 
         DMChannel dm = isDM ? getDMChannel(account, channelId) : null;
@@ -107,10 +112,11 @@ public class Notifications {
         String ticker;
 
         if (isDM) {
+            int dmIconSize = Settings.clientConfig.getDmIconDownloadSize();
+
             if (isGroupDM) {
                 String name = dm.getNameForNotification();
-
-                icon = dm.getIconUrl(account.getCdnUrl());
+                icon = dm.getIconUrl(account.getCdnUrl(), dmIconSize);
                 location = name;
                 channelName = name;
                 title = name;
@@ -119,8 +125,12 @@ public class Notifications {
                     context.getString(R.string.notification_guild, authorName, location, content);
             }
             else {
-                icon = dm != null ? dm.getIconUrl(account.getCdnUrl()) : authorAvatar;
-                channelName = title = (dm != null ? dm.getNameForNotification() : "@" + authorName);
+                icon = (dm != null) ?
+                    dm.getIconUrl(account.getCdnUrl(), dmIconSize) : authorAvatar;
+
+                channelName = title = (dm != null) ?
+                    dm.getNameForNotification() : ("@" + authorName);
+
                 text = content;
                 ticker = context.getString(R.string.notification_dm, authorName, content);
             }
@@ -128,9 +138,11 @@ public class Notifications {
         else {
             String guildName = null;
             try {
+                int guildIconSize = Settings.clientConfig.getGuildIconDownloadSize();
+
                 Guild guild = account.getGuild(guildId);
                 guildName = guild.name;
-                icon = guild.getIconUrl(account.getCdnUrl());
+                icon = guild.getIconUrl(account.getCdnUrl(), guildIconSize);
             }
             catch (Exception e) {
                 Log.w(TAG, "Failed to resolve guild " + guildId + " for notification", e);

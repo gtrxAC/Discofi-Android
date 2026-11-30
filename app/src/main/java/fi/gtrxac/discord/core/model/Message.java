@@ -1,16 +1,11 @@
-package fi.gtrxac.discord.model;
-
-import android.util.Log;
+package fi.gtrxac.discord.core.model;
 
 import fi.gtrxac.discord.DiscordUtil;
-import fi.gtrxac.discord.Settings;
 import cc.nnproject.json.*;
 
 import java.util.*;
 
 public class Message {
-    private static final String TAG = "Message";
-
     public static final int TYPE_ADDED = 1;  // user added another user to group DM
     public static final int TYPE_REMOVED = 2;  // user left (or removed someone) from group DM
     public static final int TYPE_CALL = 3;
@@ -28,7 +23,6 @@ public class Message {
     public User author;
     public String content;
     public boolean showAuthor;
-    public String timestamp;
     public Vector attachments;
     public Vector embeds;
     public Hashtable mentions;
@@ -45,7 +39,6 @@ public class Message {
         id = Long.parseLong(data.getString("id"));
         channelId = Long.parseLong(data.getString("channel_id"));
         author = new User(data.getObject("author"));
-        timestamp = DiscordUtil.formatTimestamp(id, Settings.use12hTime);
         mentionEveryone = data.getBoolean("mention_everyone", false);
 
         isEdited = (data.getString("edited_timestamp", null) != null);
@@ -80,10 +73,7 @@ public class Message {
             result = data.getArray("message_snapshots").getObject(0).getObject("message");
             isForwarded = true;
         }
-        catch (Exception e) {
-            // Not a forwarded message; the message object itself is used.
-            Log.d(TAG, "Message " + id + " is not forwarded");
-        }
+        catch (Exception e) {}
 
         return result;
     }
@@ -93,9 +83,7 @@ public class Message {
             reply = new Message(data.getObject("referenced_message"));
             isReply = true;
         }
-        catch (Exception e) {
-            Log.d(TAG, "Message " + id + " has no referenced message");
-        }
+        catch (Exception e) {}
     }
 
     private void parseAttachments(JSONObject data) {
@@ -113,7 +101,7 @@ public class Message {
                 attachments.addElement(attachment);
             }
             catch (Exception e) {
-                Log.w(TAG, "Failed to parse attachment " + i + " of message " + id, e);
+                e.printStackTrace();
             }
         }
     }
@@ -133,7 +121,7 @@ public class Message {
                 embeds.addElement(embed);
             }
             catch (Exception e) {
-                Log.w(TAG, "Failed to parse embed " + i + " of message " + id, e);
+                e.printStackTrace();
             }
         }
     }
@@ -155,9 +143,8 @@ public class Message {
                     name = user.getString("global_name", null);
                     if (name == null) name = user.getString("username", null);
                 }
-                catch (Exception e) {
-                    Log.d(TAG, "Mention " + i + " of message " + id + " has no user object");
-                }
+                catch (Exception e) {}
+
                 if (name == null) name = mention.getString("global_name", null);
                 if (name == null) name = mention.getString("username", null);
 
@@ -165,18 +152,17 @@ public class Message {
                     String nick = mention.getObject("member").getString("nick", null);
                     if (nick != null) name = nick;
                 }
-                catch (Exception e) {
-                    Log.d(TAG, "Mention " + i + " of message " + id + " has no member nick");
-                }
+                catch (Exception e) {}
 
                 if (id == null || name == null) continue;
+
                 if (mentions == null) {
                     mentions = new Hashtable();
                 }
                 mentions.put(id, name);
             }
             catch (Exception e) {
-                Log.w(TAG, "Failed to parse mention " + i + " of message " + id, e);
+                e.printStackTrace();
             }
         }
     }
@@ -195,7 +181,7 @@ public class Message {
                 mentionRoles.addElement(Long.parseLong(roleID));
             }
             catch (Exception e) {
-                Log.w(TAG, "Failed to parse mention role " + i + " of message " + id, e);
+                e.printStackTrace();
             }
         }
     }
@@ -212,7 +198,7 @@ public class Message {
             targetID = targetUser.id;
         }
         catch (Exception e) {
-            Log.w(TAG, "Failed to parse target of status message " + id, e);
+            e.printStackTrace();
         }
 
         switch (type) {
@@ -249,12 +235,8 @@ public class Message {
         }
     }
 
-    /**
-     * Re-render the timestamp after the time format setting has changed.
-     */
-    public void refreshTimestamp() {
-        timestamp = DiscordUtil.formatTimestamp(id, Settings.use12hTime);
-        if (reply != null) reply.refreshTimestamp();
+    public String getTimestamp(boolean use12hTime) {
+        return DiscordUtil.formatTimestamp(id, use12hTime);
     }
 
     public boolean shouldShowAuthor(Message above, long clusterStart) {

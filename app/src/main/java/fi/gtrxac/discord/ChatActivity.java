@@ -30,11 +30,11 @@ import java.util.Vector;
 
 import cc.nnproject.json.JSONArray;
 import cc.nnproject.json.JSONObject;
-import fi.gtrxac.discord.model.Channel;
-import fi.gtrxac.discord.model.Guild;
-import fi.gtrxac.discord.model.GuildMember;
-import fi.gtrxac.discord.model.Message;
-import fi.gtrxac.discord.model.Permissions;
+import fi.gtrxac.discord.core.model.Channel;
+import fi.gtrxac.discord.core.model.Guild;
+import fi.gtrxac.discord.core.model.GuildMember;
+import fi.gtrxac.discord.core.model.Message;
+import fi.gtrxac.discord.core.model.Permissions;
 
 /**
  * Message view for a channel or DM: reading (with pagination), clustering,
@@ -211,9 +211,6 @@ public class ChatActivity extends Activity implements GatewayListener {
         account.unreadManager.clearMentions(channelId);
 
         // Settings may have changed while this activity was in the background.
-        for (int i = 0; i < messages.size(); i++) {
-            ((Message) messages.elementAt(i)).refreshTimestamp();
-        }
         if (adapter != null) adapter.notifyDataSetChanged();
     }
 

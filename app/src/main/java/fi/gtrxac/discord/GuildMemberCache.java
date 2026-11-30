@@ -6,9 +6,9 @@ import java.util.Vector;
 
 import cc.nnproject.json.JSONArray;
 import cc.nnproject.json.JSONObject;
-import fi.gtrxac.discord.model.GuildMember;
-import fi.gtrxac.discord.model.Message;
-import fi.gtrxac.discord.model.User;
+import fi.gtrxac.discord.core.model.GuildMember;
+import fi.gtrxac.discord.core.model.Message;
+import fi.gtrxac.discord.core.model.User;
 import fi.gtrxac.discord.util.LRUCache;
 
 public class GuildMemberCache extends LRUCache {

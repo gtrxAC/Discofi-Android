@@ -1,6 +1,4 @@
-package fi.gtrxac.discord.model;
-
-import android.util.Log;
+package fi.gtrxac.discord.core.model;
 
 import java.util.Vector;
 
@@ -12,8 +10,6 @@ import cc.nnproject.json.JSONObject;
  */
 
 public class Embed {
-    private static final String TAG = "Embed";
-
     public String title;
     public Type type;
     public String description;
@@ -53,12 +49,12 @@ public class Embed {
                         fields.addElement(field);
                     }
                     catch (Exception e) {
-                        Log.w(TAG, "Failed to parse embed field " + i, e);
+                        e.printStackTrace();
                     }
                 }
             }
             catch (Exception e) {
-                Log.w(TAG, "Failed to parse embed fields", e);
+                e.printStackTrace();
             }
         }
     }

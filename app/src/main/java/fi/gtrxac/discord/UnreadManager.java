@@ -8,11 +8,11 @@ import java.util.Vector;
 
 import cc.nnproject.json.JSONArray;
 import cc.nnproject.json.JSONObject;
-import fi.gtrxac.discord.model.Channel;
-import fi.gtrxac.discord.model.ChannelCategory;
-import fi.gtrxac.discord.model.DMChannel;
-import fi.gtrxac.discord.model.Guild;
-import fi.gtrxac.discord.model.Message;
+import fi.gtrxac.discord.core.model.Channel;
+import fi.gtrxac.discord.core.model.ChannelCategory;
+import fi.gtrxac.discord.core.model.DMChannel;
+import fi.gtrxac.discord.core.model.Guild;
+import fi.gtrxac.discord.core.model.Message;
 
 public class UnreadManager {
     private static final String TAG = "Unread";

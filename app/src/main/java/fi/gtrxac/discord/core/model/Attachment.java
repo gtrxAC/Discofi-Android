@@ -1,6 +1,4 @@
-package fi.gtrxac.discord.model;
-
-import java.util.Locale;
+package fi.gtrxac.discord.core.model;
 
 import cc.nnproject.json.JSONObject;
 

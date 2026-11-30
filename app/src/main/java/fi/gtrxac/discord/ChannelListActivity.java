@@ -24,10 +24,10 @@ import android.widget.Toast;
 import java.util.Vector;
 
 import cc.nnproject.json.JSONObject;
-import fi.gtrxac.discord.model.Channel;
-import fi.gtrxac.discord.model.ChannelCategory;
-import fi.gtrxac.discord.model.Guild;
-import fi.gtrxac.discord.model.GuildMember;
+import fi.gtrxac.discord.core.model.Channel;
+import fi.gtrxac.discord.core.model.ChannelCategory;
+import fi.gtrxac.discord.core.model.Guild;
+import fi.gtrxac.discord.core.model.GuildMember;
 
 /**
  * Shows a guild's channels grouped by category.

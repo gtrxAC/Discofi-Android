@@ -21,10 +21,10 @@ import java.util.ArrayList;
 import java.util.Vector;
 
 import cc.nnproject.json.JSONObject;
-import fi.gtrxac.discord.model.Channel;
-import fi.gtrxac.discord.model.DMChannel;
-import fi.gtrxac.discord.model.Guild;
-import fi.gtrxac.discord.model.Message;
+import fi.gtrxac.discord.core.model.Channel;
+import fi.gtrxac.discord.core.model.DMChannel;
+import fi.gtrxac.discord.core.model.Guild;
+import fi.gtrxac.discord.core.model.Message;
 
 public class MainActivity extends TabActivity implements GatewayListener {
     private static final String TAG = "MainActivity";
@@ -233,9 +233,6 @@ public class MainActivity extends TabActivity implements GatewayListener {
         if (Theme.checkAppearanceChanged(this)) return;
 
         // Settings may have changed while the settings screen was open.
-        for (int i = 0; i < inbox.size(); i++) {
-            inbox.elementAt(i).refreshTimestamp();
-        }
         refreshUnreadIndicators();
         if (guildList != null) guildList.invalidateViews();
         if (dmChannelList != null) dmChannelList.invalidateViews();
@@ -428,10 +425,12 @@ public class MainActivity extends TabActivity implements GatewayListener {
         guildUnread.clear();
         guildMentions.clear();
 
+        int guildIconSize = Settings.clientConfig.getGuildIconDownloadSize();
+
         for (int i = 0; i < guilds.size(); i++) {
             Guild g = guilds.elementAt(i);
             guildItems.add(g.name);
-            guildIcons.add(g.getIconUrl(acc.getCdnUrl()));
+            guildIcons.add(g.getIconUrl(acc.getCdnUrl(), guildIconSize));
             guildUnread.add(acc.unreadManager.hasUnreads(g));
             guildMentions.add(acc.unreadManager.getMentionCount(g));
         }
@@ -455,10 +454,12 @@ public class MainActivity extends TabActivity implements GatewayListener {
         dmChannelUnread.clear();
         dmChannelMentions.clear();
 
+        int dmIconSize = Settings.clientConfig.getDmIconDownloadSize();
+
         for (int i = 0; i < dmChannels.size(); i++) {
             DMChannel dm = dmChannels.elementAt(i);
             dmChannelItems.add(dm.getNameForList());
-            dmChannelIcons.add(dm.getIconUrl(acc.getCdnUrl()));
+            dmChannelIcons.add(dm.getIconUrl(acc.getCdnUrl(), dmIconSize));
             dmChannelUnread.add(acc.unreadManager.hasUnreads(dm));
             dmChannelMentions.add(acc.unreadManager.getMentionCount(dm.id));
         }

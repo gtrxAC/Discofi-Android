@@ -7,10 +7,10 @@ import java.util.Vector;
 
 import cc.nnproject.json.JSONArray;
 import cc.nnproject.json.JSONObject;
-import fi.gtrxac.discord.model.Channel;
-import fi.gtrxac.discord.model.ChannelCategory;
-import fi.gtrxac.discord.model.Permissions;
-import fi.gtrxac.discord.model.Role;
+import fi.gtrxac.discord.core.model.Channel;
+import fi.gtrxac.discord.core.model.ChannelCategory;
+import fi.gtrxac.discord.core.model.Permissions;
+import fi.gtrxac.discord.core.model.Role;
 import fi.gtrxac.discord.util.LRUCache;
 import fi.gtrxac.discord.util.LRUCacheEntry;
 

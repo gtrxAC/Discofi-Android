@@ -1,7 +1,4 @@
-package fi.gtrxac.discord.model;
-
-import android.util.Log;
-import fi.gtrxac.discord.Settings;
+package fi.gtrxac.discord.core.model;
 
 import cc.nnproject.json.*;
 
@@ -10,8 +7,6 @@ import cc.nnproject.json.*;
  */
 
 public class DMChannel extends Channel {
-    private static final String TAG = "DMChannel";
-
     public String username;
     public boolean isGroup;
     public long iconID;  // for groups, group ID. for users, recipient ID (not DM channel ID)
@@ -81,16 +76,13 @@ public class DMChannel extends Channel {
             iconID = Long.parseLong(recipient.getString("id"));
             iconHash = recipient.getString("avatar", null);
         }
-        catch (Exception e) {
-            Log.w(TAG, "Failed to parse recipient info for DM channel " + id, e);
-        }
+        catch (Exception e) {}
     }
 
-    public String getIconUrl(String cdnUrl) {
+    public String getIconUrl(String cdnUrl, int size) {
         if (iconHash == null || iconID == 0 || cdnUrl == null) return null;
 
         String route = (isGroup ? "/channel-icons/" : "/avatars/");
-        int size = Settings.clientConfig.getDmIconDownloadSize();
 
         return cdnUrl + route + iconID + "/" + iconHash + ".png?size=" + size;
     }

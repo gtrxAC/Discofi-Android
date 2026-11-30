@@ -50,10 +50,10 @@ import java.util.Vector;
 
 import cc.nnproject.markdown.Markdown;
 import cc.nnproject.markdown.MarkdownListener;
-import fi.gtrxac.discord.model.Channel;
-import fi.gtrxac.discord.model.Guild;
-import fi.gtrxac.discord.model.Message;
-import fi.gtrxac.discord.model.Role;
+import fi.gtrxac.discord.core.model.Channel;
+import fi.gtrxac.discord.core.model.Guild;
+import fi.gtrxac.discord.core.model.Message;
+import fi.gtrxac.discord.core.model.Role;
 
 public class MarkdownRenderer implements MarkdownListener {
 
