@@ -98,6 +98,7 @@
     <string name="message_delete_warning">Haluatko varmasti poistaa tämän viestin?</string>
     <string name="settings">Asetukset</string>
     <string name="appearance">Ulkoasu</string>
+    <string name="images">Kuvat</string>
     <string name="behavior">Yleiset</string>
     <string name="theme">Teema</string>
     <string name="dark">Tumma</string>

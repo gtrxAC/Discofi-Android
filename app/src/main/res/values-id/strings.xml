@@ -98,6 +98,7 @@
     <string name="message_delete_warning">Are you sure you want to delete this message?</string>
     <string name="settings">Pengaturan</string>
     <string name="appearance">Tampilan</string>
+    <string name="images">Gambar</string>
     <string name="behavior">Perilaku</string>
     <string name="theme">Tema</string>
     <string name="dark">Gelap</string>

@@ -98,6 +98,7 @@
     <string name="message_delete_warning">Are you sure you want to delete this message?</string>
     <string name="settings">Configuració</string>
     <string name="appearance">Aparença</string>
+    <string name="images">Imatges</string>
     <string name="behavior">Comportament</string>
     <string name="theme">Tema</string>
     <string name="dark">Fosc</string>

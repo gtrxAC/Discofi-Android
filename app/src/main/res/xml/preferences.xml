@@ -22,15 +22,6 @@
             android:title="@string/font_size" />
 
         <ListPreference
-            android:defaultValue="circle"
-            android:dialogTitle="@string/avatar_shape"
-            android:entries="@array/avatar_shape_entries"
-            android:entryValues="@array/avatar_shape_values"
-            android:key="avatarShape"
-            android:summary="%s"
-            android:title="@string/avatar_shape" />
-
-        <ListPreference
             android:defaultValue="24"
             android:dialogTitle="@string/time_format"
             android:entries="@array/time_format_entries"
@@ -64,6 +55,25 @@
             android:title="@string/text_formatting" />
 
         <CheckBoxPreference
+            android:defaultValue="false"
+            android:key="compactMode"
+            android:summary="@string/compact_mode_summary"
+            android:title="@string/compact_mode" />
+
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/images">
+
+        <ListPreference
+            android:defaultValue="circle"
+            android:dialogTitle="@string/avatar_shape"
+            android:entries="@array/avatar_shape_entries"
+            android:entryValues="@array/avatar_shape_values"
+            android:key="avatarShape"
+            android:summary="%s"
+            android:title="@string/avatar_shape" />
+
+        <CheckBoxPreference
             android:defaultValue="true"
             android:key="showImages"
             android:summary="@string/show_images_summary"
@@ -71,9 +81,9 @@
 
         <CheckBoxPreference
             android:defaultValue="false"
-            android:key="compactMode"
-            android:summary="@string/compact_mode_summary"
-            android:title="@string/compact_mode" />
+            android:key="dataSaverMode"
+            android:summary="@string/data_saver_mode_summary"
+            android:title="@string/data_saver_mode" />
 
     </PreferenceCategory>
 
@@ -98,12 +108,6 @@
             android:key="autoReconnect"
             android:summary="@string/auto_reconnect_summary"
             android:title="@string/auto_reconnect" />
-
-        <CheckBoxPreference
-            android:defaultValue="false"
-            android:key="dataSaverMode"
-            android:summary="@string/data_saver_mode_summary"
-            android:title="@string/data_saver_mode" />
 
     </PreferenceCategory>
 

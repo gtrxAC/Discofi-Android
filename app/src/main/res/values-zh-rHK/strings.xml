@@ -98,6 +98,7 @@
     <string name="message_delete_warning">Are you sure you want to delete this message?</string>
     <string name="settings">設定</string>
     <string name="appearance">外觀</string>
+    <string name="images">圖片</string>
     <string name="behavior">行為</string>
     <string name="theme">主題</string>
     <string name="dark">黑黑地</string>

@@ -98,6 +98,7 @@
     <string name="message_delete_warning">Are you sure you want to delete this message?</string>
     <string name="settings">Налаштування</string>
     <string name="appearance">Зовн. вигляд</string>
+    <string name="images">Зображення</string>
     <string name="behavior">Загальне</string>
     <string name="theme">Оформлення</string>
     <string name="dark">Темне</string>
