@@ -4,6 +4,7 @@ import java.util.Vector;
 
 import cc.nnproject.json.JSONArray;
 import cc.nnproject.json.JSONObject;
+import fi.gtrxac.discord.Settings;
 
 /**
  * Created by gtrx on 30.8.2026.
@@ -54,7 +55,10 @@ public class Guild {
 
     public String getIconUrl(String cdnUrl) {
         if (iconHash == null || cdnUrl == null) return null;
-        return cdnUrl + "/icons/" + id + "/" + iconHash + ".png?size=64";
+
+        int size = Settings.clientConfig.getGuildIconDownloadSize();
+
+        return cdnUrl + "/icons/" + id + "/" + iconHash + ".png?size=" + size;
     }
 
     public JSONArray toJSON() {

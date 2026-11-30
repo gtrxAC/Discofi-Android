@@ -10,6 +10,8 @@ import java.util.Vector;
 import cc.nnproject.json.JSON;
 import cc.nnproject.json.JSONArray;
 
+import fi.gtrxac.discord.core.ClientConfig;
+
 /**
  * Created by gtrx on 29.8.2026.
  */
@@ -20,6 +22,8 @@ public class Settings {
     public static final int MESSAGE_LOAD_COUNT_MIN = 1;
     public static final int MESSAGE_LOAD_COUNT_MAX = 100;
     public static final int MESSAGE_LOAD_COUNT_DEFAULT = 25;
+
+    public static final AndroidClientConfig clientConfig = new AndroidClientConfig();
 
     public static boolean lightTheme = false;
     public static Theme.FontSize fontSize = Theme.FontSize.MEDIUM;

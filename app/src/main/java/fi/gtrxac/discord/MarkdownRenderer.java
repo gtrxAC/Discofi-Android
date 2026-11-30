@@ -671,12 +671,24 @@ public class MarkdownRenderer implements MarkdownListener {
             return span;
         }
 
+        static String getEmojiDownloadUrl(String cdnUrl, String id, String format) {
+            int size = Settings.clientConfig.getEmojiDownloadSize();
+
+            return cdnUrl + "/emojis/" + id + format + "?size=" + size;
+        }
+
         static EmojiSpan custom(Context context, TextView view, String name, String cdnUrl,
             String id, boolean animated) {
+
             EmojiSpan span = new EmojiSpan(name);
-            String pngUrl = cdnUrl + "/emojis/" + id + ".png?size=64";
-            span.load(context, view, animated ? cdnUrl + "/emojis/" + id + ".gif?size=64" : pngUrl,
+
+            String pngUrl = getEmojiDownloadUrl(cdnUrl, id, ".png");
+            String gifUrl = getEmojiDownloadUrl(cdnUrl, id, ".gif");
+
+            span.load(context, view,
+                animated ? gifUrl : pngUrl,
                 animated ? pngUrl : null);
+
             return span;
         }
 

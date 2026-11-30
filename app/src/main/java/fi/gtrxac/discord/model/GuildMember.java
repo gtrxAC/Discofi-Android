@@ -71,8 +71,10 @@ public class GuildMember extends User {
 
     public String getAvatarUrl(String cdnUrl, long guildId) {
         if (guildIconHash != null && cdnUrl != null) {
+            int size = Settings.clientConfig.getAvatarDownloadSize();
+
             return cdnUrl + "/guilds/" + guildId + "/users/" + id + "/avatars/" + guildIconHash +
-                ".png?size=64";
+                ".png?size=" + size;
         }
         return super.getAvatarUrl(cdnUrl);
     }

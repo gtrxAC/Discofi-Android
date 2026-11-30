@@ -1,6 +1,7 @@
 package fi.gtrxac.discord.model;
 
 import android.util.Log;
+import fi.gtrxac.discord.Settings;
 
 import cc.nnproject.json.*;
 
@@ -87,8 +88,11 @@ public class DMChannel extends Channel {
 
     public String getIconUrl(String cdnUrl) {
         if (iconHash == null || iconID == 0 || cdnUrl == null) return null;
-        return cdnUrl + (isGroup ? "/channel-icons/" : "/avatars/") + iconID + "/" + iconHash +
-            ".png?size=64";
+
+        String route = (isGroup ? "/channel-icons/" : "/avatars/");
+        int size = Settings.clientConfig.getDmIconDownloadSize();
+
+        return cdnUrl + route + iconID + "/" + iconHash + ".png?size=" + size;
     }
 
     public JSONArray toJSON() {

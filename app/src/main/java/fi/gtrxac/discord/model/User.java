@@ -1,6 +1,7 @@
 package fi.gtrxac.discord.model;
 
 import cc.nnproject.json.JSONObject;
+import fi.gtrxac.discord.Settings;
 
 public class User {
     public long id;
@@ -27,6 +28,9 @@ public class User {
 
     public String getAvatarUrl(String cdnUrl) {
         if (iconHash == null || cdnUrl == null) return null;
-        return cdnUrl + "/avatars/" + id + "/" + iconHash + ".png?size=64";
+
+        int size = Settings.clientConfig.getAvatarDownloadSize();
+
+        return cdnUrl + "/avatars/" + id + "/" + iconHash + ".png?size=" + size;
     }
 }
