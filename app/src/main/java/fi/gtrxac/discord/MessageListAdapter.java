@@ -421,10 +421,10 @@ public class MessageListAdapter extends BaseAdapter {
             image.setLayoutParams(imageParams);
             container.addView(image);
 
-            String url = acc.getCdnAssetUrl(attachment.getPreviewUrl(maxAttachmentWidth));
+            String url = acc.getCdnAssetUrl(attachment.getPreviewUrl(getAttachmentPreviewWidth()));
 
             String fallbackUrl = attachment.animated ? acc.getCdnAssetUrl(
-                attachment.getStillPreviewUrl(maxAttachmentWidth)) : null;
+                attachment.getStillPreviewUrl(getAttachmentPreviewWidth())) : null;
 
             loadImage(image, url, fallbackUrl);
         }
@@ -590,7 +590,7 @@ public class MessageListAdapter extends BaseAdapter {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dims[0], dims[1]);
             if (embed.title != null || embed.description != null) params.topMargin = dp(4);
             image.setLayoutParams(params);
-            loadImage(image, acc.getCdnAssetUrl(embed.image.getPreviewUrl(maxAttachmentWidth)));
+            loadImage(image, acc.getCdnAssetUrl(embed.image.getPreviewUrl(getAttachmentPreviewWidth())));
         }
         else {
             image.setVisibility(View.GONE);
@@ -602,7 +602,7 @@ public class MessageListAdapter extends BaseAdapter {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dims[0], dims[1]);
             if (embed.title != null || embed.description != null) params.topMargin = dp(4);
             video.setLayoutParams(params);
-            loadImage(video, acc.getCdnAssetUrl(embed.thumbnail.getPreviewUrl(maxAttachmentWidth)));
+            loadImage(video, acc.getCdnAssetUrl(embed.thumbnail.getPreviewUrl(getAttachmentPreviewWidth())));
             video.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     openInBrowser(embed.video.url);
@@ -621,7 +621,7 @@ public class MessageListAdapter extends BaseAdapter {
                 if (embed.title != null || embed.description != null) params.topMargin = dp(4);
                 image.setLayoutParams(params);
                 loadImage(image,
-                    acc.getCdnAssetUrl(embed.thumbnail.getPreviewUrl(maxAttachmentWidth)));
+                    acc.getCdnAssetUrl(embed.thumbnail.getPreviewUrl(getAttachmentPreviewWidth())));
                 image.setVisibility(View.VISIBLE);
                 icon.setVisibility(View.GONE);
             }
@@ -840,6 +840,11 @@ public class MessageListAdapter extends BaseAdapter {
             Toast.makeText(context, "Failed to open link: " + e.getMessage(), Toast.LENGTH_LONG)
                 .show();
         }
+    }
+
+    private int getAttachmentPreviewWidth() {
+        int width = Settings.dataSaverMode ? maxAttachmentWidth / 3 : maxAttachmentWidth;
+        return Math.max(width, 1);
     }
 
     private int dp(int value) {

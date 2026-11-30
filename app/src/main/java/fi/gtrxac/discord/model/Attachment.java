@@ -68,7 +68,20 @@ public class Attachment {
 
     private static String appendQuery(String url, String query) {
         if (url == null) return null;
+
+        if (url.endsWith("?") || url.endsWith("&")) {
+            return url + query;
+        }
+
         return url + (url.indexOf('?') == -1 ? "?" : "&") + query;
+    }
+
+    private String getSizeParameters(int maxWidth) {
+        int previewWidth = getPreviewWidth(maxWidth);
+        float ratio = (float) height/width;
+        int previewHeight = (int) (ratio*previewWidth);
+
+        return "&width=" + previewWidth + "&height=" + previewHeight;
     }
 
     private static boolean endsWithAny(String name, String[] extensions) {
@@ -90,7 +103,7 @@ public class Attachment {
 
     public String getPreviewUrl(int maxWidth) {
         if (!previewable) return null;
-        if (animated) return appendQuery(proxyUrl, "format=gif&width=" + getPreviewWidth(maxWidth));
+        if (animated) return appendQuery(proxyUrl, "format=gif" + getSizeParameters(maxWidth));
         return getStillPreviewUrl(maxWidth);
     }
 
@@ -100,6 +113,6 @@ public class Attachment {
      */
     public String getStillPreviewUrl(int maxWidth) {
         if (!previewable) return null;
-        return appendQuery(proxyUrl, "format=jpeg&width=" + getPreviewWidth(maxWidth));
+        return appendQuery(proxyUrl, "format=jpeg" + getSizeParameters(maxWidth));
     }
 }
