@@ -95,6 +95,7 @@ public class SettingsActivity extends PreferenceActivity
         Settings.compactMode = prefs.getBoolean("compactMode", false);
         Settings.useNameColors = prefs.getBoolean("useNameColors", true);
         Settings.useDirectCdn = prefs.getBoolean("useDirectCdn", false);
+        Settings.dataSaverMode = prefs.getBoolean("dataSaverMode", false);
         Settings.notifications = prefs.getBoolean("notifications", true);
         Settings.notifyAllMessages = prefs.getBoolean("notifyAllMessages", false);
         Settings.notifyMentions = prefs.getBoolean("notifyMentions", true);

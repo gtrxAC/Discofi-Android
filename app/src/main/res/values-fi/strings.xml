@@ -129,6 +129,8 @@
     <string name="send_typing_summary">Näyttää muille, kun kirjoitat</string>
     <string name="auto_reconnect">Yhdistä uudelleen autom.</string>
     <string name="auto_reconnect_summary">Yhdistä uudelleen socket-palvelimeen, kun yhteys katkeaa</string>
+    <string name="data_saver_mode">Data saver</string>
+    <string name="data_saver_mode_summary">Fetch icons and avatars at a lower resolution</string>
     <string name="use_direct_cdn">Lataa tiedostot suoraan</string>
     <string name="use_direct_cdn_summary">Lataa liitteet ilman välityspalvelinta (vaatii TLS 1.2 -tuen tai Wolfius-sovelluksen)</string>
     <string name="dont_share_your_token">Älä jaa tokeniasi muille!</string>

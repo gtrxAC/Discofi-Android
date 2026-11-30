@@ -129,6 +129,8 @@
     <string name="send_typing_summary">Let others know when you are typing</string>
     <string name="auto_reconnect">Automatsko ponovno spajanje na gateway</string>
     <string name="auto_reconnect_summary">Reconnect to the gateway after a connection loss</string>
+    <string name="data_saver_mode">Data saver</string>
+    <string name="data_saver_mode_summary">Fetch icons and avatars at a lower resolution</string>
     <string name="use_direct_cdn">Download files directly</string>
     <string name="use_direct_cdn_summary">Download attachments without a proxy (requires TLS 1.2 or the Wolfius app)</string>
     <string name="dont_share_your_token">Don\&apos;t share your token with others!</string>

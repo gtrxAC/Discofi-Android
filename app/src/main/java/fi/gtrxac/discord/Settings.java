@@ -38,6 +38,7 @@ public class Settings {
     public static boolean compactMode = false;
     public static boolean useNameColors = true;
     public static boolean useDirectCdn = false;
+    public static boolean dataSaverMode = false;
     public static boolean notifications = true;
     public static boolean notifyAllMessages = false;
     public static boolean notifyMentions = true;
@@ -90,6 +91,7 @@ public class Settings {
         compactMode = settings.getBoolean("compactMode", false);
         useNameColors = settings.getBoolean("useNameColors", true);
         useDirectCdn = settings.getBoolean("useDirectCdn", false);
+        dataSaverMode = settings.getBoolean("dataSaverMode", false);
         notifications = settings.getBoolean("notifications", true);
         notifyAllMessages = settings.getBoolean("notifyAllMessages", false);
         notifyMentions = settings.getBoolean("notifyMentions", true);
@@ -129,6 +131,7 @@ public class Settings {
         editor.putBoolean("compactMode", compactMode);
         editor.putBoolean("useNameColors", useNameColors);
         editor.putBoolean("useDirectCdn", useDirectCdn);
+        editor.putBoolean("dataSaverMode", dataSaverMode);
         editor.putBoolean("notifications", notifications);
         editor.putBoolean("notifyAllMessages", notifyAllMessages);
         editor.putBoolean("notifyMentions", notifyMentions);
