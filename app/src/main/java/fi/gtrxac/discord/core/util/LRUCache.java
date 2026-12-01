@@ -1,6 +1,7 @@
 package fi.gtrxac.discord.core.util;
 
 import java.util.Hashtable;
+import java.util.Enumeration;
 
 /**
  * Generic functionality for least-recently-used caches.
