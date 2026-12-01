@@ -11,8 +11,8 @@ import fi.gtrxac.discord.core.model.Channel;
 import fi.gtrxac.discord.core.model.ChannelCategory;
 import fi.gtrxac.discord.core.model.Permissions;
 import fi.gtrxac.discord.core.model.Role;
-import fi.gtrxac.discord.util.LRUCache;
-import fi.gtrxac.discord.util.LRUCacheEntry;
+import fi.gtrxac.discord.core.util.LRUCache;
+import fi.gtrxac.discord.core.util.LRUCacheEntry;
 
 /**
  * Maintains an LRU cache of up to CACHE_SIZE mappings of guild ID to

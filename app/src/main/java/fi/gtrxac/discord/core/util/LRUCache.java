@@ -1,6 +1,6 @@
-package fi.gtrxac.discord.util;
+package fi.gtrxac.discord.core.util;
 
-import java.util.*;
+import java.util.Hashtable;
 
 /**
  * Generic functionality for least-recently-used caches.

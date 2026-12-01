@@ -9,7 +9,7 @@ import cc.nnproject.json.JSONObject;
 import fi.gtrxac.discord.core.model.GuildMember;
 import fi.gtrxac.discord.core.model.Message;
 import fi.gtrxac.discord.core.model.User;
-import fi.gtrxac.discord.util.LRUCache;
+import fi.gtrxac.discord.core.util.LRUCache;
 
 public class GuildMemberCache extends LRUCache {
     private static final String TAG = "GuildMemberCache";
