@@ -156,5 +156,6 @@
     <string name="view_threads">Виж темите</string>
     <string name="active_threads">Active threads</string>
     <string name="archived_threads">Older threads</string>
+    <string name="started_by">Started by %s</string>
 
 </resources>

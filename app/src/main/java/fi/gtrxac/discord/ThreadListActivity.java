@@ -5,7 +5,12 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.text.Spannable;
+import android.text.SpannableStringBuilder;
+import android.text.style.StyleSpan;
+import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.Menu;
@@ -24,10 +29,12 @@ import android.widget.Toast;
 import java.util.Vector;
 
 import cc.nnproject.json.JSONObject;
+import cc.nnproject.json.JSONArray;
 import fi.gtrxac.discord.core.model.Channel;
 import fi.gtrxac.discord.core.model.ChannelThread;
 import fi.gtrxac.discord.core.model.Guild;
 import fi.gtrxac.discord.core.model.GuildMember;
+import fi.gtrxac.discord.core.model.Message;
 
 /**
  * Shows a guild's channels grouped by category.
@@ -37,7 +44,9 @@ public class ThreadListActivity extends Activity implements GatewayListener {
 
     private Account account;
     private long guildId;
+    private Vector guildRoles;
     private long channelId;
+    private Vector threads;
     private Vector rows;
     private ListView threadList;
 
@@ -55,6 +64,8 @@ public class ThreadListActivity extends Activity implements GatewayListener {
             return;
         }
 
+        account.guildMemberCache.activeRequest = false;
+
         guildId = getIntent().getLongExtra("guildId", 0);
         channelId = getIntent().getLongExtra("channelId", 0);
         Log.d(TAG, "Showing channel " + channelId + " on guild " + guildId);
@@ -70,7 +81,7 @@ public class ThreadListActivity extends Activity implements GatewayListener {
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 Row row = (Row) rows.elementAt(position);
 
-                ChannelThread thread = row.channel;
+                ChannelThread thread = row.thread;
                 account.unreadManager.markRead(thread);
                 Settings.save(ThreadListActivity.this);
                 row.unread = false;
@@ -124,8 +135,9 @@ public class ThreadListActivity extends Activity implements GatewayListener {
                         Log.d(TAG, "Subscribed to typing events for guild " + guildId);
                     }
 
+                    guildRoles = account.getGuildRoles(guildId);
+
                     Vector cachedThreads = account.channelCache.getThreads(channelId);
-                    final Vector threads;
                     if (cachedThreads != null && !refresh) {
                         threads = cachedThreads;
                     }
@@ -211,7 +223,7 @@ public class ThreadListActivity extends Activity implements GatewayListener {
         for (int i = 0; i < threads.size(); i++) {
             ChannelThread thread = (ChannelThread) threads.elementAt(i);
             Row row = new Row();
-            row.channel = thread;
+            row.thread = thread;
             row.name = thread.getNameForList();
             row.unread = account.unreadManager.hasUnreads(thread);
             row.mentions = account.unreadManager.getMentionCount(thread.id);
@@ -239,8 +251,8 @@ public class ThreadListActivity extends Activity implements GatewayListener {
             Row row = (Row) rows.elementAt(i);
             if (row.category) continue;
 
-            row.unread = account.unreadManager.hasUnreads(row.channel);
-            row.mentions = account.unreadManager.getMentionCount(row.channel.id);
+            row.unread = account.unreadManager.hasUnreads(row.thread);
+            row.mentions = account.unreadManager.getMentionCount(row.thread.id);
         }
 
         if (threadList != null && threadList.getAdapter() != null) {
@@ -287,6 +299,7 @@ public class ThreadListActivity extends Activity implements GatewayListener {
     }
 
     public void onGatewayReady(JSONObject data) {
+        account.guildMemberCache.activeRequest = false;
     }
 
     public void onMessageCreate(JSONObject message) {
@@ -317,6 +330,40 @@ public class ThreadListActivity extends Activity implements GatewayListener {
     }
 
     public void onGuildMembersChunk(JSONObject data) {
+        account.guildMemberCache.activeRequest = false;
+
+        if (guildId == 0 || guildRoles == null) return;
+
+        final JSONArray members = data.getArray("members");
+
+        final long gatewayGuildId = Long.parseLong(data.getString("guild_id"));
+        if (gatewayGuildId != guildId) return;
+
+        final JSONArray notFound = data.getArray("not_found", new JSONArray());
+        Log.d(TAG, "Gateway GUILD_MEMBERS_CHUNK for guild " + gatewayGuildId + ": " +
+            members.size() + " members, " + notFound.size() + " not found");
+
+        runOnUiThread(new Runnable() {
+            public void run() {
+                if (isFinishing()) return;
+
+                for (int i = 0; i < notFound.size(); i++) {
+                    long id = Long.parseLong(notFound.getString(i));
+                    account.guildMemberCache.set(id + gatewayGuildId, null);
+                }
+
+                for (int i = 0; i < members.size(); i++) {
+                    JSONObject member = members.getObject(i);
+                    long id = Long.parseLong(member.getObject("user").getString("id"));
+                    account.guildMemberCache.set(id + gatewayGuildId,
+                        new GuildMember(member, guildRoles));
+                }
+
+                if (threadList != null && threadList.getAdapter() != null) {
+                    ((ThreadListAdapter) threadList.getAdapter()).notifyDataSetChanged();
+                }
+            }
+        });
     }
 
     public void onPresenceUpdate(JSONObject data) {
@@ -354,7 +401,7 @@ public class ThreadListActivity extends Activity implements GatewayListener {
         boolean unread;
         int mentions;
         String name;
-        ChannelThread channel;
+        ChannelThread thread;
     }
 
     private class ThreadListAdapter extends BaseAdapter {
@@ -397,7 +444,7 @@ public class ThreadListActivity extends Activity implements GatewayListener {
 
             if (convertView == null) {
                 convertView =
-                    inflater.inflate(row.category ? R.layout.category_header : R.layout.channel_row,
+                    inflater.inflate(row.category ? R.layout.category_header : R.layout.thread_row,
                         parent, false);
             }
 
@@ -406,13 +453,34 @@ public class ThreadListActivity extends Activity implements GatewayListener {
                 text.setText(row.name);
             }
             else {
-                TextView text = (TextView) convertView.findViewById(R.id.channelName);
+                TextView text = (TextView) convertView.findViewById(R.id.threadName);
+                TextView description =
+                    (TextView) convertView.findViewById(R.id.threadDescription);
                 ImageView unreadIndicator =
-                    (ImageView) convertView.findViewById(R.id.channelUnread);
+                    (ImageView) convertView.findViewById(R.id.threadUnread);
                 TextView mentionIndicator =
-                    (TextView) convertView.findViewById(R.id.channelMentions);
+                    (TextView) convertView.findViewById(R.id.threadMentions);
 
                 text.setText(row.name);
+
+                String timestamp = DiscordUtil.formatTimestamp(row.thread.lastMessageID, Settings.use12hTime);
+                GuildMember owner = account.guildMemberCache.get(guildId, row.thread.ownerID, threads);
+                if (owner != null) {
+                    String ownerName = (owner.nickname != null) ? owner.nickname : owner.name;
+                    SpannableStringBuilder sb =
+                        new SpannableStringBuilder(getResources().getString(R.string.started_by, ownerName));
+                    if (Settings.useNameColors && owner.color != 0) {
+                        sb.setSpan(new ForegroundColorSpan(owner.color), sb.length() - ownerName.length(),
+                            sb.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    }
+                    sb.setSpan(new StyleSpan(Typeface.BOLD), sb.length() - ownerName.length(),
+                        sb.length(), Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    sb.append(" \u00b7 " + timestamp);
+                    description.setText(sb);
+                } else {
+                    description.setText(timestamp);
+                }
+
                 unreadIndicator.setVisibility(row.unread ? View.VISIBLE : View.INVISIBLE);
 
                 if (row.mentions > 0) {
