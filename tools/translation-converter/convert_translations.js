@@ -13,6 +13,8 @@ const j2meTransNames = fs.readdirSync("j2me");
 // English strings to use as fallbacks
 const j2meStringsEn = JSON.parse(stripJsonComments(fs.readFileSync("j2me/en.jsonc").toString()));
 
+const excludedLangs = ["en", "fi", "id"];
+
 j2meTransNames.forEach((filename) => {
 
     // -- language name parse --------------------------------------
@@ -25,7 +27,7 @@ j2meTransNames.forEach((filename) => {
     })
 
     if (!langName) throw new Error("no langname: " + filename);
-    if (langName == "en") return;
+    if (excludedLangs.includes(langName)) return;
 
     console.log("[" + langName + "], [" + langRegion + "]");
 
